@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>J.A.R.V.I.S.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Rajdhani:wght@400;500;600&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="state-idle">
+  <div class="bg-grid"></div>
+  <div class="scanline"></div>
+
+  <!-- Boot sequence -->
+  <div id="boot">
+    <div class="boot-inner">
+      <div class="boot-title">J.A.R.V.I.S.</div>
+      <div class="boot-sub">Just A Rather Very Intelligent System</div>
+      <pre id="boot-log"></pre>
+      <button id="boot-btn" class="hidden">INITIALIZE</button>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="brand">J.A.R.V.I.S.<span>LOCAL INTELLIGENCE</span></div>
+    <div class="links">
+      <span class="light" id="light-core" title="Language model"></span><span>CORE</span>
+      <span class="light" id="light-link" title="Interface link"></span><span>LINK</span>
+      <span class="light" id="light-ear" title="Speech recognition"></span><span>AUDIO</span>
+    </div>
+    <div class="clock"><span id="clock-time">--:--</span><span id="clock-date"></span></div>
+  </header>
+
+  <main class="hud">
+    <!-- Left: telemetry -->
+    <aside class="panel left">
+      <h2>SYSTEM DIAGNOSTICS</h2>
+      <div class="meter" data-key="cpu"><label>CPU</label><div class="bar"><i></i></div><b>--</b></div>
+      <div class="meter" data-key="ram"><label>MEMORY</label><div class="bar"><i></i></div><b>--</b></div>
+      <div class="meter" data-key="disk"><label>STORAGE</label><div class="bar"><i></i></div><b>--</b></div>
+      <div class="meter" data-key="battery"><label>POWER</label><div class="bar"><i></i></div><b>--</b></div>
+      <canvas id="cpu-graph" width="260" height="70"></canvas>
+      <dl class="facts">
+        <dt>NEURAL CORE</dt><dd id="f-model">--</dd>
+        <dt>HOST OS</dt><dd id="f-os">--</dd>
+        <dt>UPTIME</dt><dd id="f-uptime">--</dd>
+        <dt>RAM</dt><dd id="f-ram">--</dd>
+        <dt>SPEECH</dt><dd id="f-stt">--</dd>
+      </dl>
+      <h2>PROTOCOLS</h2>
+      <ul id="protocols"></ul>
+    </aside>
+
+    <!-- Centre: the core -->
+    <section class="core">
+      <div class="reactor" id="reactor">
+        <svg viewBox="0 0 400 400" aria-hidden="true">
+          <defs>
+            <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#ffffff"/>
+              <stop offset="35%" stop-color="var(--accent)"/>
+              <stop offset="100%" stop-color="var(--accent)" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <g class="ring r1"><circle cx="200" cy="200" r="192"/></g>
+          <g class="ring r2"><circle cx="200" cy="200" r="174"/></g>
+          <g class="ring r3"><circle cx="200" cy="200" r="158"/></g>
+          <g class="ring r4"><circle cx="200" cy="200" r="140"/></g>
+          <g class="ring r5"><circle cx="200" cy="200" r="118"/></g>
+          <g class="ring r6"><circle cx="200" cy="200" r="98"/></g>
+          <g class="spokes">
+            <line x1="200" y1="10" x2="200" y2="40"/><line x1="200" y1="360" x2="200" y2="390"/>
+            <line x1="10" y1="200" x2="40" y2="200"/><line x1="360" y1="200" x2="390" y2="200"/>
+          </g>
+          <circle class="core-halo" cx="200" cy="200" r="90" fill="url(#coreGlow)"/>
+          <circle class="core-dot" cx="200" cy="200" r="46"/>
+        </svg>
+        <div class="state-label" id="state-label">STANDBY</div>
+      </div>
+      <div class="caption" id="caption"></div>
+    </section>
+
+    <!-- Right: conversation -->
+    <aside class="panel right">
+      <h2>COMMUNICATIONS LOG <button id="btn-clear" class="mini" title="Clear conversation">CLEAR</button></h2>
+      <div id="log"></div>
+    </aside>
+  </main>
+
+  <footer class="console">
+    <div id="attachments"></div>
+    <form id="chat-form" autocomplete="off">
+      <button type="button" class="icon" id="btn-attach" title="Attach an image for Gemma to look at">
+        <svg viewBox="0 0 24 24"><path d="M21 12.5l-8.5 8.5a5 5 0 01-7-7L14 5.5a3.3 3.3 0 014.7 4.7L10.2 18.7a1.7 1.7 0 01-2.4-2.4L15.5 8.6"/></svg>
+      </button>
+      <input type="file" id="file" accept="image/*" hidden multiple>
+      <input id="input" placeholder="Speak or type a command…  (hold SPACE to talk)" maxlength="4000">
+      <button type="button" class="icon mic" id="btn-mic" title="Push to talk">
+        <svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg>
+      </button>
+      <button type="submit" class="send" id="btn-send">SEND</button>
+    </form>
+    <div class="toggles">
+      <label class="toggle"><input type="checkbox" id="t-wake"><span></span>WAKE WORD "<b id="wake-word">JARVIS</b>"</label>
+      <label class="toggle"><input type="checkbox" id="t-voice" checked><span></span>VOICE REPLIES</label>
+      <button class="mini" id="btn-settings">SETTINGS</button>
+    </div>
+  </footer>
+
+  <div id="toasts"></div>
+
+  <dialog id="settings">
+    <form method="dialog">
+      <h2>CONFIGURATION</h2>
+      <label>Voice <select id="s-voice"></select></label>
+      <label>Speed <input type="range" id="s-rate" min="0.7" max="1.4" step="0.05" value="1.0"></label>
+      <label>Pitch <input type="range" id="s-pitch" min="0.6" max="1.4" step="0.05" value="0.9"></label>
+      <button type="button" id="s-test" class="mini">TEST VOICE</button>
+      <p class="hint">Tip: on Windows install extra voices under Settings &rsaquo; Time &amp; Language &rsaquo; Speech.
+        An English (UK) male voice suits the part.</p>
+      <menu><button value="close" class="send">DONE</button></menu>
+    </form>
+  </dialog>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
